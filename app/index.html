@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deal Audit — Black Friday deals, checked and graded honestly</title>
+<meta name="description" content="29 real Black Friday 2026 deals, every price checked on Sat 28 Nov 2026, every deal graded: record low, strong deal, repeat low, routine sale, or check the math.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <span class="brand-mark">✓</span>
+      <div>
+        <h1>DEAL AUDIT</h1>
+        <p class="tagline">Black Friday deals, checked and graded honestly.</p>
+      </div>
+    </div>
+    <div class="checked-box">
+      <span class="checked-label">ALL PRICES CHECKED</span>
+      <span class="checked-day" id="checked-day">Sat 28 Nov 2026</span>
+      <span class="checked-note">at the store or the source named on each card</span>
+    </div>
+  </div>
+  <div class="stats-strip" id="stats-strip"></div>
+</header>
+
+<main>
+  <section class="compare-section" id="compare" aria-labelledby="compare-h">
+    <h2 id="compare-h">Same product, checked across stores</h2>
+    <p class="section-note">Four popular products priced at more than one store today — the cheapest is rarely the whole story.</p>
+    <div class="compare-grid" id="compares"></div>
+  </section>
+
+  <section class="finder-section" id="finder" aria-labelledby="finder-h">
+    <h2 id="finder-h">The deal finder</h2>
+    <div class="toolbar" role="search">
+      <label class="search-box">
+        <span class="search-icon">⌕</span>
+        <input id="q" type="search" placeholder="Search products, e.g. Dyson, LEGO, AirPods…" autocomplete="off">
+      </label>
+      <label class="ctl">Store
+        <select id="store"></select>
+      </label>
+      <label class="ctl">Discount
+        <select id="min-discount">
+          <option value="0">Any discount</option>
+          <option value="20">20% off or more</option>
+          <option value="30">30% off or more</option>
+          <option value="40">40% off or more</option>
+          <option value="50">50% off or more</option>
+        </select>
+      </label>
+      <label class="ctl">Verdict
+        <select id="verdict">
+          <option value="">Any verdict</option>
+          <option value="record">Record low</option>
+          <option value="strong">Strong deal</option>
+          <option value="repeat">Repeat low</option>
+          <option value="routine">Routine sale</option>
+          <option value="caution">Check the math</option>
+        </select>
+      </label>
+      <label class="ctl">Sort
+        <select id="sort">
+          <option value="verdict">Best verdict first</option>
+          <option value="discount">Biggest % off</option>
+          <option value="savings">Biggest $ saving</option>
+          <option value="price">Lowest price</option>
+        </select>
+      </label>
+    </div>
+    <div class="chips" id="category-chips" role="group" aria-label="Filter by category"></div>
+    <p class="result-count" id="result-count"></p>
+    <div class="deal-grid" id="grid"></div>
+    <p class="no-results" id="no-results" hidden>No deals match that combination — loosen a filter and the audit trail reappears.</p>
+  </section>
+</main>
+
+<footer>
+  <section class="legend" aria-labelledby="legend-h">
+    <h2 id="legend-h">How the verdicts are earned</h2>
+    <ul id="verdict-legend"></ul>
+  </section>
+  <p class="method">Method: every deal on this page was found and price-checked on <strong>Sat 28 Nov 2026</strong>, reading the price at the store or in the deals source named on its card. Discounts are computed from the two prices shown — if they do not add up, the card is wrong, not your maths. Two verdicts exist to warn you: a REPEAT LOW only matches an earlier sale, and CHECK THE MATH means the headline discount leans on a "usual" price we could not stand behind. Prices move fast on Black Friday weekend; re-confirm at checkout.</p>
+  <p class="colophon">Deal Audit — an original, independent deal finder. Not affiliated with any store named.</p>
+</footer>
+
+<script type="module" src="finder.js"></script>
+</body>
+</html>
